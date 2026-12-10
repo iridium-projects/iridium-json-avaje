@@ -1,0 +1,10 @@
+[versions]
+iridium-gradle = "0.0.1"
+avaje-jsonb = "3.16"
+
+[libraries]
+avaje-jsonb = { module = "io.avaje:avaje-jsonb", version.ref = "avaje-jsonb" }
+
+[plugins]
+iridium-component = { id = "iridium.component", version.ref = "iridium-gradle" }
+iridium-test = { id = "iridium.test" }

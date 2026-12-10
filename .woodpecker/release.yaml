@@ -1,0 +1,59 @@
+when:
+  - event: manual
+    branch: release/*
+
+steps:
+  - name: version
+    image: alpine:3.21
+    commands:
+      - 'BRANCH="$${CI_COMMIT_BRANCH}"'
+      - 'case "$BRANCH" in release/*) ;; *) echo "release must run on release/<version>" >&2; exit 1;; esac'
+      - 'VERSION="$${BRANCH#release/}"'
+      - 'test -n "$VERSION"'
+      - 'echo "$VERSION" | grep -Eq "^[0-9]+([.][0-9]+)*(-[0-9A-Za-z.-]+)?$" || { echo "invalid release version: $VERSION" >&2; exit 1; }'
+      - 'case "$VERSION" in *-SNAPSHOT) echo "release version must not be a snapshot" >&2; exit 1;; esac'
+      - 'echo "Releasing $VERSION from $BRANCH"'
+
+  - name: build
+    image: gradle:9.3.1-jdk25
+    commands:
+      - 'VERSION="$${CI_COMMIT_BRANCH#release/}"'
+      - ./gradlew --no-daemon assemble -PreleaseVersion="$${VERSION}"
+
+  - name: test
+    image: gradle:9.3.1-jdk25
+    when:
+      - evaluate: 'SKIP_TESTS != "true"'
+    commands:
+      - 'VERSION="$${CI_COMMIT_BRANCH#release/}"'
+      - ./gradlew --no-daemon test jacocoTestReport -PreleaseVersion="$${VERSION}"
+
+  - name: sonar
+    image: sonarsource/sonar-scanner-cli:12.3.0.4285_8.1.0
+    when:
+      - evaluate: 'SKIP_SONAR != "true"'
+    environment:
+      SONAR_TOKEN:
+        from_secret: sonar_token
+      SONAR_HOST_URL: https://sonarqube.int.yyuh.de
+    commands:
+      - 'VERSION="$${CI_COMMIT_BRANCH#release/}"'
+      - sonar-scanner -Dsonar.projectVersion="$${VERSION}"
+
+  - name: vuln
+    image: aquasec/trivy:0.76.1
+    when:
+      - evaluate: 'SKIP_VULN != "true"'
+    commands:
+      - trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --no-progress --skip-dirs .git --skip-dirs .gradle --skip-dirs node_modules .
+
+  - name: publish
+    image: gradle:9.3.1-jdk25
+    environment:
+      ORG_GRADLE_PROJECT_releasesUsername:
+        from_secret: releases_username
+      ORG_GRADLE_PROJECT_releasesPassword:
+        from_secret: releases_password
+    commands:
+      - 'VERSION="$${CI_COMMIT_BRANCH#release/}"'
+      - ./gradlew --no-daemon publish -PreleaseVersion="$${VERSION}"
