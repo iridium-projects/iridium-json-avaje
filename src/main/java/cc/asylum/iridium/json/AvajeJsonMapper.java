@@ -7,18 +7,35 @@ import cc.asylum.iridium.serialization.SerializationType;
 import cc.asylum.iridium.serialization.json.JsonMapper;
 import io.avaje.jsonb.Jsonb;
 
+/**
+ * {@link JsonMapper} backed by Avaje Jsonb.
+ */
 public final class AvajeJsonMapper implements JsonMapper {
 
   private final Jsonb jsonb;
 
+  /**
+   * Creates a mapper using the default Jsonb instance.
+   */
   public AvajeJsonMapper() {
     this(Jsonb.instance());
   }
 
+  /**
+   * Creates a mapper using the given Jsonb instance.
+   *
+   * @param jsonb the Jsonb instance to delegate to
+   */
   public AvajeJsonMapper(final Jsonb jsonb) {
     this.jsonb = jsonb;
   }
 
+  /**
+   * Serializes a value to a JSON string.
+   *
+   * @param target the value and its declared type
+   * @return the JSON string, or an error if the format is not JSON
+   */
   @Override
   public <T> Result<String, Exception> serialize(final SerializationTarget<T> target) {
     if (target.format() != Serializable.Format.JSON) {
@@ -29,6 +46,12 @@ public final class AvajeJsonMapper implements JsonMapper {
     return Result.of(() -> jsonb.type(target.type()).toJson(target.value()));
   }
 
+  /**
+   * Serializes a value to JSON bytes.
+   *
+   * @param target the value and its declared type
+   * @return the JSON bytes, or an error if the format is not JSON
+   */
   @Override
   public <T> Result<byte[], Exception> serializeBytes(SerializationTarget<T> target) {
     if (target.format() != Serializable.Format.JSON) {
@@ -39,6 +62,13 @@ public final class AvajeJsonMapper implements JsonMapper {
     return Result.of(() -> jsonb.type(target.type()).toJsonBytes(target.value()));
   }
 
+  /**
+   * Deserializes JSON content into a value.
+   *
+   * @param content the JSON string
+   * @param type the target type and format
+   * @return the deserialized value, or an error if the format is not JSON
+   */
   @Override
   public <T> Result<SerializationTarget<T>, Exception> deserialize(
       final String content,
@@ -52,6 +82,13 @@ public final class AvajeJsonMapper implements JsonMapper {
     return Result.of(() -> type.wrap(jsonb.type(type.type()).fromJson(content)));
   }
 
+  /**
+   * Deserializes JSON bytes into a value.
+   *
+   * @param content the JSON bytes
+   * @param type the target type and format
+   * @return the deserialized value, or an error if the format is not JSON
+   */
   @Override
   public <T> Result<SerializationTarget<T>, Exception> deserializeBytes(byte[] content, SerializationType<T> type) {
     if (type.format() != Serializable.Format.JSON) {
