@@ -59,8 +59,8 @@ final class AvajeSerializationCodegenTest {
     final Path classes = Files.createDirectories(root.resolve("classes"));
     compile(source, classes);
 
-    assertTrue(Files.exists(classes.resolve("app/gen/FooJsonSerializationTarget.class")));
-    assertTrue(Files.exists(classes.resolve("app/gen/FooJsonImport.class")));
+    assertTrue(Files.exists(classes.resolve("app/gen/serialization/json/FooJsonSerializationTarget.class")));
+    assertTrue(Files.exists(classes.resolve("app/gen/serialization/json/FooJsonImport.class")));
 
     try (Stream<Path> files = Files.walk(classes)) {
       assertTrue(
@@ -75,7 +75,7 @@ final class AvajeSerializationCodegenTest {
       final AvajeJsonMapper mapper = new AvajeJsonMapper(jsonb);
 
       final Class<?> fooType = loader.loadClass("app.Foo");
-      final Class<?> targetType = loader.loadClass("app.gen.FooJsonSerializationTarget");
+      final Class<?> targetType = loader.loadClass("app.gen.serialization.json.FooJsonSerializationTarget");
       final Object foo = fooType.getConstructor(String.class).newInstance("bar");
 
       @SuppressWarnings("unchecked")

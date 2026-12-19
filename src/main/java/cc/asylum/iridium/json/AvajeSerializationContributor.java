@@ -3,7 +3,7 @@ package cc.asylum.iridium.json;
 import cc.asylum.forgery.model.TypeRef;
 import cc.asylum.forgery.type.AnnotationUseBuilder;
 import cc.asylum.iridium.codegen.Processing;
-import cc.asylum.iridium.codegen.Service;
+import cc.asylum.iridium.codegen.ServiceProvider;
 import cc.asylum.iridium.codegen.code.Types;
 import cc.asylum.iridium.codegen.write.SourceWriter;
 import cc.asylum.iridium.serialization.Serializable;
@@ -18,7 +18,7 @@ import java.util.Set;
  * {@link SerializationContributor} that adds Avaje {@code @Json.Import}
  * annotations for JSON-serializable types.
  */
-@Service
+@ServiceProvider
 public final class AvajeSerializationContributor implements SerializationContributor {
 
   /**
