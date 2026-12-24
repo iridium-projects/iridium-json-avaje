@@ -44,7 +44,7 @@ public final class AvajeSerializationContributor implements SerializationContrib
     }
 
     final String name = target.type().getSimpleName() + "JsonImport";
-    SourceWriter.writeJava(processing.filer(), target.targetPackage(), name, generated -> generated
+    SourceWriter.writeJava(processing.filer(), target.targetPackage(), name, "iridium-json-avaje", generated -> generated
         .annotation(new AnnotationUseBuilder(TypeRef.of(Json.Import.class))
             .member("value", List.of(Types.of(target.valueType())))
             .build()), target.type());

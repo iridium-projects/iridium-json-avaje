@@ -25,6 +25,7 @@ import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 import java.util.ServiceLoader;
 import java.util.stream.Stream;
@@ -76,6 +77,13 @@ final class AvajeSerializationCodegenTest {
 
       final Class<?> fooType = loader.loadClass("app.Foo");
       final Class<?> targetType = loader.loadClass("app.gen.serialization.json.FooJsonSerializationTarget");
+      final Generated targetGenerated = targetType.getAnnotation(Generated.class);
+      assertEquals("iridium-serialization", targetGenerated.author());
+      Instant.parse(targetGenerated.date());
+      final Class<?> importType = loader.loadClass("app.gen.serialization.json.FooJsonImport");
+      final Generated importGenerated = importType.getAnnotation(Generated.class);
+      assertEquals("iridium-json-avaje", importGenerated.author());
+      Instant.parse(importGenerated.date());
       final Object foo = fooType.getConstructor(String.class).newInstance("bar");
 
       @SuppressWarnings("unchecked")
