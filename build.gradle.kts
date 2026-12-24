@@ -1,3 +1,5 @@
+import cc.asylum.iridium.gradle.model.Slots
+
 plugins {
     alias(iridiumLibs.plugins.iridium.component)
     id("iridium.java")
@@ -6,7 +8,7 @@ plugins {
 }
 
 iridiumComponent {
-    provides.set("json")
+    provides.set(Slots.JSON)
     mirrorProcessor.set(true)
     processors.add("io.avaje:avaje-jsonb-generator")
 }
