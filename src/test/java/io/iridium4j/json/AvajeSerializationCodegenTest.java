@@ -1,14 +1,14 @@
-package cc.asylum.iridium.json;
+package io.iridium4j.json;
 
-import cc.asylum.iridium.codegen.Generated;
-import cc.asylum.iridium.codegen.Processing;
-import cc.asylum.iridium.core.annotation.Internal;
-import cc.asylum.iridium.core.result.Result;
-import cc.asylum.iridium.serialization.Serializable;
-import cc.asylum.iridium.serialization.SerializationTarget;
-import cc.asylum.iridium.serialization.SerializationType;
-import cc.asylum.iridium.serialization.json.JsonMapper;
-import cc.asylum.iridium.serialization.processor.SerializationProcessor;
+import io.iridium4j.codegen.Generated;
+import io.iridium4j.codegen.Processing;
+import io.iridium4j.core.annotation.Internal;
+import io.iridium4j.core.result.Result;
+import io.iridium4j.serialization.Serializable;
+import io.iridium4j.serialization.SerializationTarget;
+import io.iridium4j.serialization.SerializationType;
+import io.iridium4j.serialization.json.JsonMapper;
+import io.iridium4j.serialization.processor.SerializationProcessor;
 import io.avaje.jsonb.Json;
 import io.avaje.jsonb.Jsonb;
 import io.avaje.jsonb.generator.JsonbProcessor;
@@ -50,7 +50,7 @@ final class AvajeSerializationCodegenTest {
     Files.writeString(source.resolve("Foo.java"), """
         package app;
 
-        import cc.asylum.iridium.serialization.Serializable;
+        import io.iridium4j.serialization.Serializable;
 
         @Serializable
         public record Foo(String name) {

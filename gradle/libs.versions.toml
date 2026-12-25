@@ -6,5 +6,5 @@ avaje-jsonb = "3.16"
 avaje-jsonb = { module = "io.avaje:avaje-jsonb", version.ref = "avaje-jsonb" }
 
 [plugins]
-iridium-component = { id = "iridium.component", version.ref = "iridium-gradle" }
+iridium-component = { id = "io.iridium4j.component", version.ref = "iridium-gradle" }
 iridium-test = { id = "iridium.test" }

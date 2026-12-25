@@ -1,10 +1,10 @@
-package cc.asylum.iridium.json;
+package io.iridium4j.json;
 
-import cc.asylum.iridium.core.result.Result;
-import cc.asylum.iridium.serialization.Serializable;
-import cc.asylum.iridium.serialization.SerializationTarget;
-import cc.asylum.iridium.serialization.SerializationType;
-import cc.asylum.iridium.serialization.json.JsonMapper;
+import io.iridium4j.core.result.Result;
+import io.iridium4j.serialization.Serializable;
+import io.iridium4j.serialization.SerializationTarget;
+import io.iridium4j.serialization.SerializationType;
+import io.iridium4j.serialization.json.JsonMapper;
 import io.avaje.jsonb.JsonType;
 import io.avaje.jsonb.Jsonb;
 

@@ -1,14 +1,14 @@
-package cc.asylum.iridium.json;
+package io.iridium4j.json;
 
-import cc.asylum.forgery.model.TypeRef;
-import cc.asylum.forgery.type.AnnotationUseBuilder;
-import cc.asylum.iridium.codegen.Processing;
-import cc.asylum.iridium.codegen.ServiceProvider;
-import cc.asylum.iridium.codegen.code.Types;
-import cc.asylum.iridium.codegen.write.SourceWriter;
-import cc.asylum.iridium.serialization.Serializable;
-import cc.asylum.iridium.serialization.codegen.SerializationContributor;
-import cc.asylum.iridium.serialization.codegen.SerializationTargetModel;
+import io.iridium4j.forgery.model.TypeRef;
+import io.iridium4j.forgery.type.AnnotationUseBuilder;
+import io.iridium4j.codegen.Processing;
+import io.iridium4j.codegen.ServiceProvider;
+import io.iridium4j.codegen.code.Types;
+import io.iridium4j.codegen.write.SourceWriter;
+import io.iridium4j.serialization.Serializable;
+import io.iridium4j.serialization.codegen.SerializationContributor;
+import io.iridium4j.serialization.codegen.SerializationTargetModel;
 import io.avaje.jsonb.Json;
 
 import java.util.List;
